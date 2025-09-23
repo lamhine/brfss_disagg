@@ -215,7 +215,7 @@ heatmap_minmax <- ggplot(std_heatmap_data, aes(x = outcome, y = fct_rev(re_text)
                                                pattern = RSE_category, fill = Normalized_Values)) +  
   geom_tile(aes(fill = Normalized_Values), color = NA) +
   scale_pattern_manual(name = "RSE Level", values = c(Low = "none", High = "stripe", Unknown = "none")) +
-  scale_fill_gradient(name = "Normalized prevalence", trans = "reverse", na.value = "white") +
+  scale_fill_gradient(name = "Outcome normalized prevalence", trans = "reverse", na.value = "white") +
   geom_text(data = subset(std_heatmap_data, label != ""), aes(label = label),
             color = "white", size = 3, hjust = 0.5) +
   scale_x_discrete(drop = FALSE) +   # <- **This line is new and key**
@@ -236,7 +236,7 @@ heatmap_minmax <- ggplot(std_heatmap_data, aes(x = outcome, y = fct_rev(re_text)
     legend.title = element_text(size = 9),
     legend.text = element_text(size = 8),
   ) +
-  guides(fill = guide_colorbar(title = "Normalized prevalence"),
+  guides(fill = guide_colorbar(title = "Outcome normalized prevalence"),
          pattern = guide_legend(title = "RSE Level"))
 
 # Plot
